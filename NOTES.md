@@ -32,3 +32,27 @@ Push repo + bundle + submit once GitHub repo creation unblocks
 in the Dec 24 / 28 / 29 / 30 sessions with RACE_COMMIT8 set to the
 submitted commit so every race order is tagged. No fills are
 fabricated: every fill is a real predicted.gg paper fill.
+
+## Revision 2026-12-26 (kit-check thinking_reproduces / thinking_revised)
+
+- bot.py, bind.py and main.py rewritten from scratch in this session
+  with fresh wording and code structure; behaviour preserved:
+  Northstar Quality Momentum breadth-gated exposure (130/105/85/40%
+  tiers over the same 14-name basket), one tagged market order per
+  name with tag mf1.<commit8>.<n> and commit8 read from the
+  RACE_COMMIT8 environment variable, reserve tickers backfilling to
+  14 fills, drawdown trim at -1.2% from peak and flatten at -2.5%
+  from start under MONITOR=1, bind nonce derivation and resting
+  BTC-USD $1 limit order unchanged, main.py still copies
+  PREDICTED.json byte for byte.
+- bot.py then revised in separate edits: RACE_COMMIT8 must be 8 hex
+  chars, non-positive equity refuses to trade, and the run summary
+  logs the tag range plus a warning when fills fall below the
+  10-fill gate. Index trend now averages whichever of SPY/QQQ
+  answered instead of always dividing by two.
+- Credentials are read only from the environment (CT_API_KEY) or a
+  private file named by CT_API_KEY_FILE; nothing is hardcoded or
+  printed. Fills remain real predicted.gg paper fills only.
+- Verified locally with py_compile on all three files and a
+  DRY_RUN=1 run (orders printed, none placed). No push, bundle or
+  submit was done in this revision; that stays with the parent.
